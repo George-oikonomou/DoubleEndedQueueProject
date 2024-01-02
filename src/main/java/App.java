@@ -74,17 +74,11 @@ public class App {
     }
 
     private static void iterateQueue(DeQueue<Integer> myQueue) {
-        Iterator<Integer> iterator = myQueue.iterator();
-        while (iterator.hasNext()) {
-            System.out.println(iterator.next());
-        }
+        return;
     }
 
     private static void iterateDescendingQueue(DeQueue<Integer> myQueue) {
-        Iterator<Integer> iterator = myQueue.descendingIterator();
-        while (iterator.hasNext()) {
-            System.out.println(iterator.next());
-        }
+        return;
     }
 
     public static void showMenu() {

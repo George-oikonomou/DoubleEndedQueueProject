@@ -1,4 +1,3 @@
-import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
@@ -102,80 +101,13 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
         modCount++;
     }
 
+    @Override
     public Iterator<E> iterator() {
-        return new DeQueueIterator(f,modCount);
+        return null;
     }
 
     @Override
     public Iterator<E> descendingIterator() {
-        return new DescendingDeQueueIterator(r,modCount);
-    }
-
-    private class DeQueueIterator implements Iterator<E> {
-        private int cursor;
-        private final int expectedModCount;
-
-        public DeQueueIterator(int f, int modCount) {
-            this.cursor = f;
-            this.expectedModCount = modCount;
-        }
-
-        @Override
-        public boolean hasNext() {
-            checkForConcurrentModification();
-            return cursor != r;
-        }
-
-        @Override
-        public E next() {
-            checkForConcurrentModification();
-            if (!hasNext()) {
-                throw new NoSuchElementException();
-            }
-
-            E elem = (E) array[cursor];
-            cursor = (cursor + 1) % array.length;
-            return elem;
-        }
-
-        private void checkForConcurrentModification() {
-            if (modCount != expectedModCount) {
-                throw new ConcurrentModificationException();
-            }
-        }
-    }
-
-    private class DescendingDeQueueIterator implements Iterator<E> {
-        private int cursor;
-        private final int expectedModCount;
-
-        public DescendingDeQueueIterator( int r, int modCount) {
-            this.cursor = (r - 1 + array.length) % array.length;
-            this.expectedModCount = modCount;
-        }
-
-        @Override
-        public boolean hasNext() {
-            checkForConcurrentModification();
-            return cursor != f;
-        }
-
-        @Override
-        public E next() {
-            checkForConcurrentModification();
-            if (!hasNext()) {
-                throw new NoSuchElementException();
-            }
-
-            E elem = (E) array[cursor];
-            cursor = (cursor - 1 + array.length) % array.length;
-            return elem;
-        }
-
-        private void checkForConcurrentModification() {
-            if (modCount != expectedModCount) {
-                throw new ConcurrentModificationException();
-            }
-        }
+        return null;
     }
 }
