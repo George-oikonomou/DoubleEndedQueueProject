@@ -81,7 +81,7 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
 
     @Override
-    public boolean  isEmpty() { return (f == r); }
+    public boolean  isEmpty() { return f == r; }
 
     @Override
     public int size() {
