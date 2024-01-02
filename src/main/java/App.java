@@ -5,10 +5,10 @@ public class App {
         DeQueue<Integer> myQueue = new DoubleEndedQueue<>();
 
         Scanner scanner = new Scanner(System.in);
-        int choice = 0;
-        showMenu();
+        int choice;
 
-        while (choice != 12) {
+        do {
+            showMenu();
             choice = scanner.nextInt();
             scanner.nextLine(); // consume the newline character
 
@@ -24,9 +24,10 @@ public class App {
                 case 9 -> clearQueue(myQueue);
                 // case 10 -> iterateQueue(myQueue);
                 // case 11 -> iterateDescendingQueue(myQueue);
+                case 12 -> System.out.println("Exiting the program. Goodbye!");
                 default -> System.out.println("Invalid choice");
             }
-        }
+        } while (choice != 12);
     }
 
     private static void pushToFront(DeQueue<Integer> myQueue, Scanner scanner) {
