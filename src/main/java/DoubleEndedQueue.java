@@ -1,3 +1,4 @@
+import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
@@ -85,12 +86,9 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
     @Override
     public int size() {
-        if (r > f)
-            return r - f;
-        else if (r < f)
-            return array.length - f + r;
-        else
-            return 0;
+        return isEmpty() ? 0 : (r > f)
+                         ? r - f
+                         : array.length - f + r;
     }
 
     @Override
@@ -103,11 +101,61 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
     @Override
     public Iterator<E> iterator() {
-        return null;
+        return new Iterator<E>() {
+             private int currentIndex = f;
+             private final int expectedModCount = modCount;
+
+             @Override
+             public boolean hasNext() {
+                    checkForConcurrentModification();
+                    return currentIndex != r;
+             }
+
+             @Override
+             public E next() {
+                 checkForConcurrentModification();
+                 if (!hasNext())
+                     throw new NoSuchElementException();
+
+                 E element = (E) array[currentIndex];
+                 currentIndex = (currentIndex + 1) % array.length;
+                 return element;
+             }
+            private void checkForConcurrentModification() {
+                if (expectedModCount != modCount)
+                    throw new ConcurrentModificationException("Queue has been modified");
+            }
+        };
     }
 
-    @Override
+
+        @Override
     public Iterator<E> descendingIterator() {
-        return null;
+        return new Iterator<E>() {
+            private int currentIndex = (r - 1 + array.length) % array.length;
+            private final int expectedModCount = modCount;
+
+            @Override
+            public boolean hasNext() {
+                checkForConcurrentModification();
+                return currentIndex != (f - 1 + array.length) % array.length;
+            }
+
+            @Override
+            public E next() {
+                checkForConcurrentModification();
+                if (!hasNext())
+                    throw new NoSuchElementException();
+
+                E element = (E) array[currentIndex];
+                currentIndex = (currentIndex - 1 + array.length) % array.length;
+                return element;
+            }
+
+            private void checkForConcurrentModification() {
+                if (expectedModCount != modCount)
+                    throw new ConcurrentModificationException("Queue has been modified");
+            }
+        };
     }
 }
