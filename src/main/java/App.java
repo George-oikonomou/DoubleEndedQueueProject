@@ -22,23 +22,10 @@ public class App {
                 case 10 -> iterateQueue(myQueue);
                 case 11 -> iterateDescendingQueue(myQueue);
                 case 12 -> System.out.println("Exiting the program. Goodbye!");
-                case 13 -> testConcurrentModification(myQueue);
                 default -> System.out.println("Invalid choice");
             }
         } while (choice != 12);
     }
-    private static void testConcurrentModification(DeQueue<Integer> myQueue) {
-        Iterator<Integer> iterator = myQueue.iterator();
-
-        // Simulate a direct concurrent modification immediately after obtaining the iterator
-        myQueue.pushLast(42);
-
-        while (iterator.hasNext()) {
-            System.out.println(iterator.next());
-        }
-    }
-
-
 
     private static void pushToFront(DeQueue<Integer> myQueue, Scanner scanner) {
         System.out.println("Enter the element you want to push at the front of the queue: ");
