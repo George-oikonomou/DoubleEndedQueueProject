@@ -1,8 +1,106 @@
+import java.util.Scanner;
+
 public class App {
     public static void main(String[] args) {
+        DeQueue<Integer> myQueue = new DoubleEndedQueue<>();
 
-        System.out.println("Welcome!!");
-        DeQueue myQueue = new DoubleEndedQueue();
+        Scanner scanner = new Scanner(System.in);
+        int choice = 0;
+        showMenu();
 
+        while (choice != 12) {
+            choice = scanner.nextInt();
+            scanner.nextLine(); // consume the newline character
+
+            switch (choice) {
+                case 1 -> pushToFront(myQueue, scanner);
+                case 2 -> pushToRear(myQueue, scanner);
+                case 3 -> popFromFront(myQueue);
+                case 4 -> popFromRear(myQueue);
+                case 5 -> displayFirstElement(myQueue);
+                case 6 -> displayLastElement(myQueue);
+                case 7 -> displayQueueStatus(myQueue);
+                case 8 -> displayQueueSize(myQueue);
+                case 9 -> clearQueue(myQueue);
+                // case 10 -> iterateQueue(myQueue);
+                // case 11 -> iterateDescendingQueue(myQueue);
+                default -> System.out.println("Invalid choice");
+            }
+        }
+    }
+
+    private static void pushToFront(DeQueue<Integer> myQueue, Scanner scanner) {
+        System.out.println("Enter the element you want to push at the front of the queue: ");
+        myQueue.pushFirst(scanner.nextInt());
+    }
+
+    private static void pushToRear(DeQueue<Integer> myQueue, Scanner scanner) {
+        System.out.println("Enter the element you want to push at the rear of the queue: ");
+        myQueue.pushLast(scanner.nextInt());
+    }
+
+    private static void popFromFront(DeQueue<Integer> myQueue) {
+        try {
+            System.out.println("The element popped from the front of the queue is: " + myQueue.popFirst());
+        } catch (Exception e) {
+            System.out.println("The queue is empty");
+        }
+    }
+
+    private static void popFromRear(DeQueue<Integer> myQueue) {
+        try {
+            System.out.println("The element popped from the rear of the queue is: " + myQueue.popLast());
+        } catch (Exception e) {
+            System.out.println("The queue is empty");
+        }
+    }
+
+    private static void displayFirstElement(DeQueue<Integer> myQueue) {
+        try {
+            System.out.println("The first element of the queue is: " + myQueue.first());
+        } catch (Exception e) {
+            System.out.println("The queue is empty");
+        }
+    }
+
+    private static void displayLastElement(DeQueue<Integer> myQueue) {
+        try {
+            System.out.println("The last element of the queue is: " + myQueue.last());
+        } catch (Exception e) {
+            System.out.println("The queue is empty");
+        }
+    }
+
+    private static void displayQueueStatus(DeQueue<Integer> myQueue) {
+        System.out.println("The queue is" + (myQueue.isEmpty() ? " " : " not ") + "empty");
+    }
+
+    private static void displayQueueSize(DeQueue<Integer> myQueue) {
+        System.out.println("The size of the queue is: " + myQueue.size());
+    }
+
+    private static void clearQueue(DeQueue<Integer> myQueue) {
+        myQueue.clear();
+    }
+
+    public static void showMenu() {
+        System.out.println("""
+          
+             ________________________________________| MENU |________________________________________
+            |                                                                                        |
+            | 1. Push a new element at the front of the queue                                        |
+            | 2. Push a new element at the rear of the queue                                         |
+            | 3. Pop an element from the front of the queue                                          |
+            | 4. Pop an element from the rear of the queue                                           |
+            | 5. Return the first element of the queue                                               |
+            | 6. Return the last element of the queue                                                |
+            | 7. Check if the queue is empty                                                         |
+            | 8. Get the size of the queue                                                           |
+            | 9. Clear the queue                                                                     |
+            | 10. Print the elements of the queue                                                    |
+            | 11. Print the elements of the queue in reverse order.                                  |
+            | 12. Exit                                                                               |
+            |________________________________________________________________________________________|
+            """);
     }
 }

@@ -1,105 +1,101 @@
-import javax.lang.model.element.Element;
 import java.util.NoSuchElementException;
 
-public class DoubleEndedQueue implements DeQueue {
+public class DoubleEndedQueue<E> implements DeQueue<E> {
 
-    private int size;
-    private int fullSize;
-    private Element[] array;
+    private Object[] array;
     private int f;
     private int r;
 
     public DoubleEndedQueue () {
-        this.size = 0;
-        this.fullSize = 10;
-        this.array = new Element[fullSize];
-        this.f = fullSize/2;
-        this.r = fullSize/2;
+        this.array =  new Object[16];
+        this.f = 0;
+        this.r = 0;
     }
 
     @Override
-    public void pushFirst(Object elem) {
-        if (isEmpty()) {
-            array[f] = (Element) elem;
-        } else if (f == 0) {
+    public void pushFirst(E elem) {
+        if (f == r && array[f] != null) {
             throw new NoSuchElementException("Not enough space");
         } else {
-            array[f-1] = (Element) elem;
-            f--;
+            f = (f - 1 + array.length) % array.length;
+            array[f] = elem;
         }
-        size ++;
     }
 
+
     @Override
-    public void pushLast(Object elem) {
-        if (isEmpty()) {
-            array[f] = (Element) elem;
-        } else if (r == fullSize) {
+    public void pushLast(E elem) {
+        if (f == r && array[f] != null)
             throw new NoSuchElementException("Not enough space");
-        } else {
-            array[r+1] = (Element) elem;
-            r++;
-        }
-        size ++;
+        else
+            array[r] = elem;
+        r = (r + 1) % array.length;
     }
 
     @Override
-    public Object popFirst() {
-        Element elem;
+    public E popFirst() {
+        E elem;
         if (isEmpty()) {
             throw new NoSuchElementException("Empty queue");
         } else {
-            elem = array[f];
+            elem = first();
             array[f] = null;
-            if (f != r)
-                f++;
+            f = (f + 1) % array.length;
         }
-        size--;
         return elem;
     }
 
     @Override
-    public Object popLast() {
-        Element elem;
+    public E popLast() {
+        E elem;
         if (isEmpty()) {
             throw new NoSuchElementException("Empty queue");
         } else {
-            elem = array[r];
-            array[r] = null;
-            if (f != r)
-                r--;
+            elem = last();
+            array[(r - 1 + array.length) % array.length] = null;
+            r = (r - 1 + array.length) % array.length;
         }
-        size--;
         return elem;
     }
 
+
     @Override
-    public Object first() {
-        return f;
+    public E first() {
+        if (isEmpty())
+            throw new NoSuchElementException("Empty queue");
+        else
+            return (E) array[f];
     }
 
     @Override
-    public Object last() {
-        return r;
+    public E last() {
+        if (isEmpty())
+            throw new NoSuchElementException("Empty queue");
+        else
+            return (E) array[(r - 1 + array.length) % array.length];
     }
 
+
     @Override
-    public boolean isEmpty() {
-        return (size == 0);
+    public boolean  isEmpty() {
+        return (f == r);
     }
 
     @Override
     public int size() {
-        return size;
+        if (r > f)
+            return r - f;
+        else if (r < f)
+            return array.length - f + r;
+        else
+            return 0;
     }
 
     @Override
     public void clear() {
-        this.size = 0;
-        this.fullSize = 0;
-        this.array = new Element[fullSize];
-        this.f = fullSize;
-        this.r = fullSize;
+        this.array = null;
+        this.f = 0;
+        this.r = 0;
     }
 
 //    @Override
