@@ -86,9 +86,10 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
     @Override
     public int size() {
-        return isEmpty() ? 0 : (r > f)
-                         ? r - f
-                         : array.length - f + r;
+        return isEmpty() ? 0
+                         : (r > f)
+                            ? r - f
+                            : array.length - f + r;
     }
 
     @Override
