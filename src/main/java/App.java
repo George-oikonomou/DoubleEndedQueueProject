@@ -1,29 +1,26 @@
+import java.util.Iterator;
 import java.util.Scanner;
 
 public class App {
     public static void main(String[] args) {
         DeQueue<Integer> myQueue = new DoubleEndedQueue<>();
-
         Scanner scanner = new Scanner(System.in);
         int choice;
 
         do {
             showMenu();
-            choice = scanner.nextInt();
-            scanner.nextLine(); // consume the newline character
-
-            switch (choice) {
-                case 1 -> pushToFront(myQueue, scanner);
-                case 2 -> pushToRear(myQueue, scanner);
-                case 3 -> popFromFront(myQueue);
-                case 4 -> popFromRear(myQueue);
-                case 5 -> displayFirstElement(myQueue);
-                case 6 -> displayLastElement(myQueue);
-                case 7 -> displayQueueStatus(myQueue);
-                case 8 -> displayQueueSize(myQueue);
-                case 9 -> clearQueue(myQueue);
-                // case 10 -> iterateQueue(myQueue);
-                // case 11 -> iterateDescendingQueue(myQueue);
+            switch (choice = getUserChoice(scanner)) {
+                case 1  -> pushToFront(myQueue, scanner);
+                case 2  -> pushToRear(myQueue, scanner);
+                case 3  -> popFromFront(myQueue);
+                case 4  -> popFromRear(myQueue);
+                case 5  -> displayFirstElement(myQueue);
+                case 6  -> displayLastElement(myQueue);
+                case 7  -> displayQueueStatus(myQueue);
+                case 8  -> System.out.println("The size of the queue is: " + myQueue.size());
+                case 9  -> myQueue.clear();
+                case 10 -> iterateQueue(myQueue);
+                case 11 -> iterateDescendingQueue(myQueue);
                 case 12 -> System.out.println("Exiting the program. Goodbye!");
                 default -> System.out.println("Invalid choice");
             }
@@ -32,12 +29,12 @@ public class App {
 
     private static void pushToFront(DeQueue<Integer> myQueue, Scanner scanner) {
         System.out.println("Enter the element you want to push at the front of the queue: ");
-        myQueue.pushFirst(scanner.nextInt());
+        myQueue.pushFirst(getUserChoice(scanner));
     }
 
     private static void pushToRear(DeQueue<Integer> myQueue, Scanner scanner) {
         System.out.println("Enter the element you want to push at the rear of the queue: ");
-        myQueue.pushLast(scanner.nextInt());
+        myQueue.pushLast(getUserChoice(scanner));
     }
 
     private static void popFromFront(DeQueue<Integer> myQueue) {
@@ -76,12 +73,12 @@ public class App {
         System.out.println("The queue is" + (myQueue.isEmpty() ? " " : " not ") + "empty");
     }
 
-    private static void displayQueueSize(DeQueue<Integer> myQueue) {
-        System.out.println("The size of the queue is: " + myQueue.size());
+    private static void iterateQueue(DeQueue<Integer> myQueue) {
+        return;
     }
 
-    private static void clearQueue(DeQueue<Integer> myQueue) {
-        myQueue.clear();
+    private static void iterateDescendingQueue(DeQueue<Integer> myQueue) {
+        return;
     }
 
     public static void showMenu() {
@@ -103,5 +100,12 @@ public class App {
             | 12. Exit                                                                               |
             |________________________________________________________________________________________|
             """);
+    }
+    private static int getUserChoice(Scanner scanner) {
+        while (!scanner.hasNextInt()) {
+            System.out.println("Invalid input. Please enter a valid integer.");
+            scanner.next(); // Consume the invalid input
+        }
+        return scanner.nextInt();
     }
 }

@@ -1,3 +1,4 @@
+import java.util.Iterator;
 /**
  * A double ended queue interface
  *
@@ -55,10 +56,10 @@ public interface DeQueue<E> {
     /**
      * Returns an iterator over the elements of the queue
      */
-//    Iterator<E> iterator();
-//    /**
-//     * Returns an iterator over the elements of the queue in reverse
-//     * sequential order.
-//     */
-//    Iterator<E> descendingIterator();
+    Iterator<E> iterator();
+    /**
+     * Returns an iterator over the elements of the queue in reverse
+     * sequential order.
+     */
+    Iterator<E> descendingIterator();
 }
