@@ -10,73 +10,71 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
     private int modCount;
 
     public DoubleEndedQueue () {
-        this.array =  new Object[16];
+        this.array =  new Object[4];
         this.f = 0;
         this.r = 0;
         this.modCount = 0;
     }
 
+    public void setArray(Object[] array) {
+        this.array = array;
+    }
+
     @Override
     public void pushFirst(E elem) {
-        if (f == r && array[f] != null)
-            throw new NoSuchElementException("Not enough space");
-
         f = (f - 1 + array.length) % array.length;
         array[f] = elem;
         modCount++;
+        if (f == r)
+            setDoubleCapacity();
     }
 
 
     @Override
     public void pushLast(E elem) {
-        if (f == r && array[f] != null)
-            throw new NoSuchElementException("Not enough space");
-
         array[r] = elem;
         r = (r + 1) % array.length;
         modCount++;
+        if (f == r && array[f] != null)
+            setDoubleCapacity();
     }
 
     @Override
     public E popFirst() {
-        E elem;
-        if (isEmpty())
-            throw new NoSuchElementException("Empty queue");
-
+        E elem = null;
         elem = first();
         array[f] = null;
         f = (f + 1) % array.length;
         modCount++;
+        if (size() * 0.25 <= array.length)
+            setHalfCapacity();
         return elem;
     }
 
     @Override
     public E popLast() {
-        E elem;
-        if (isEmpty())
-            throw new NoSuchElementException("Empty queue");
-
+        E elem = null;
         elem = last();
         array[(r - 1 + array.length) % array.length] = null;
         r = (r - 1 + array.length) % array.length;
         modCount++;
+        if (size() * 0.25 <= array.length)
+            setHalfCapacity();
         return elem;
     }
 
 
     @Override
     public E first() {
-        if (isEmpty())
-            throw new NoSuchElementException("Empty queue");
-
+        if (isEmpty() && array[f] == null)
+            return null;
         return (E) array[f];
     }
 
     @Override
     public E last() {
-        if (isEmpty())
-            throw new NoSuchElementException("Empty queue");
-
+        if (isEmpty() && array[r] == null)
+            return null;
         return (E) array[(r - 1 + array.length) % array.length];
     }
 
@@ -86,18 +84,42 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
     @Override
     public int size() {
-        return isEmpty() ? 0
-                         : (r > f)
-                            ? r - f
-                            : array.length - f + r;
+        if (isEmpty() && array[f] == null)
+            return 0;
+        else if (r > f)
+            return r - f;
+        else
+            return array.length - f + r;
     }
 
     @Override
     public void clear() {
-        this.array = new Object[16];
+        this.array = new Object[4];
         this.f = 0;
         this.r = 0;
         modCount++;
+    }
+
+    public void setDoubleCapacity () {
+        Object[] newArray = new Object[array.length * 2];
+        System.out.println("The queue is full. Making an array with double capacity.");
+        loop(newArray, array.length);
+        setArray(newArray);
+    }
+    public void setHalfCapacity () {
+        Object[] newArray = new Object[array.length / 2];
+        System.out.println("The queue is less than 1/4 full. Making an array with half capacity.");
+        loop(newArray, newArray.length/2);
+        setArray(newArray);
+    }
+
+    public void loop(Object[] newArray, int length) {
+        for (int i = 0; i < length; i++) {
+            newArray[i] = array[f];
+            f = (f + 1) % length;
+        }
+        f = 0;
+        r = length;
     }
 
     @Override
