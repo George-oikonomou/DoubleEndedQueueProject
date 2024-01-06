@@ -16,7 +16,7 @@ public class App {
                 case 4  -> popFromRear(myQueue);
                 case 5  -> displayFirstElement(myQueue);
                 case 6  -> displayLastElement(myQueue);
-                case 7  -> displayQueueStatus(myQueue);
+                case 7  -> System.out.println("The queue is" + (myQueue.isEmpty() ? " " : " not ") + "empty");
                 case 8  -> System.out.println("The size of the queue is: " + myQueue.size());
                 case 9  -> myQueue.clear();
                 case 10 -> iterateQueue(myQueue);
@@ -69,12 +69,14 @@ public class App {
         }
     }
 
-    private static void displayQueueStatus(DeQueue<Integer> myQueue) {
-        System.out.println("The queue is" + (myQueue.isEmpty() ? " " : " not ") + "empty");
-    }
 
     private static void iterateQueue(DeQueue<Integer> myQueue) {
         Iterator<Integer> iterator = myQueue.iterator();
+
+        if (!iterator.hasNext()) {
+            System.out.println("The queue is empty");
+        }
+
         while (iterator.hasNext()) {
             System.out.println(iterator.next());
         }
@@ -82,6 +84,11 @@ public class App {
 
     private static void iterateDescendingQueue(DeQueue<Integer> myQueue) {
         Iterator<Integer> iterator = myQueue.descendingIterator();
+
+        if (!iterator.hasNext()) {
+            System.out.println("The queue is empty");
+        }
+
         while (iterator.hasNext()) {
             System.out.println(iterator.next());
         }
