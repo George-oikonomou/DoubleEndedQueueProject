@@ -18,7 +18,10 @@ public class App {
                 case 6  -> displayLastElement(myQueue);
                 case 7  -> System.out.println("The queue is" + (myQueue.isEmpty() ? " " : " not ") + "empty");
                 case 8  -> System.out.println("The size of the queue is: " + myQueue.size());
-                case 9  -> myQueue.clear();
+                case 9  -> {
+                    myQueue.clear();
+                    System.out.println("The queue has been cleared");
+                }
                 case 10 -> iterateQueue(myQueue);
                 case 11 -> iterateDescendingQueue(myQueue);
                 case 12 -> System.out.println("Exiting the program. Goodbye!");
