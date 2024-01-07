@@ -41,24 +41,20 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
     @Override
     public E popFirst() {
-        E elem = null;
-        elem = first();
-        array[f] = null;
+        E elem = first();
         f = (f + 1) % array.length;
         modCount++;
-        if (size() * 0.25 <= array.length)
+        if (size()  <= array.length * 0.25 && array.length > 4)
             setHalfCapacity();
         return elem;
     }
 
     @Override
     public E popLast() {
-        E elem = null;
-        elem = last();
-        array[(r - 1 + array.length) % array.length] = null;
+        E elem = last();
         r = (r - 1 + array.length) % array.length;
         modCount++;
-        if (size() * 0.25 <= array.length)
+        if (size()  <= array.length * 0.25 && array.length > 4)
             setHalfCapacity();
         return elem;
     }
@@ -116,7 +112,7 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
     public void loop(Object[] newArray, int length) {
         for (int i = 0; i < length; i++) {
             newArray[i] = array[f];
-            f = (f + 1) % length;
+            f = (f + 1) % array.length;
         }
         f = 0;
         r = length;
@@ -124,7 +120,7 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
     @Override
     public Iterator<E> iterator() {
-        return new Iterator<E>() {
+        return new Iterator<>() {
              private int currentIndex = f;
              private final int expectedModCount = modCount;
 
@@ -154,7 +150,7 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
         @Override
     public Iterator<E> descendingIterator() {
-        return new Iterator<E>() {
+        return new Iterator<>() {
             private int currentIndex = (r - 1 + array.length) % array.length;
             private final int expectedModCount = modCount;
 
