@@ -35,7 +35,7 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
         array[r] = elem;
         r = (r + 1) % array.length;
         modCount++;
-        if (f == r && array[f] != null)
+        if (f == r)
             setDoubleCapacity();
     }
 
@@ -80,7 +80,7 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
     @Override
     public int size() {
-        if (isEmpty() && array[f] == null)
+        if (isEmpty())
             return 0;
         else if (r > f)
             return r - f;

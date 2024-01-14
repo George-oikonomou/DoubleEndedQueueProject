@@ -2,6 +2,7 @@ import java.util.Iterator;
 import java.util.Scanner;
 
 public class App {
+
     public static void main(String[] args) {
         DeQueue<Integer> myQueue = new DoubleEndedQueue<>();
         Scanner scanner = new Scanner(System.in);
@@ -41,35 +42,31 @@ public class App {
     }
 
     private static void popFromFront(DeQueue<Integer> myQueue) {
-        try {
+        if (!myQueue.isEmpty())
             System.out.println("The element popped from the front of the queue is: " + myQueue.popFirst());
-        } catch (Exception e) {
+        else
             System.out.println("The queue is empty");
-        }
     }
 
     private static void popFromRear(DeQueue<Integer> myQueue) {
-        try {
+        if (!myQueue.isEmpty())
             System.out.println("The element popped from the rear of the queue is: " + myQueue.popLast());
-        } catch (Exception e) {
+        else
             System.out.println("The queue is empty");
-        }
     }
 
     private static void displayFirstElement(DeQueue<Integer> myQueue) {
-        try {
+        if (!myQueue.isEmpty())
             System.out.println("The first element of the queue is: " + myQueue.first());
-        } catch (Exception e) {
+        else
             System.out.println("The queue is empty");
-        }
     }
 
     private static void displayLastElement(DeQueue<Integer> myQueue) {
-        try {
+        if (!myQueue.isEmpty())
             System.out.println("The last element of the queue is: " + myQueue.last());
-        } catch (Exception e) {
+        else
             System.out.println("The queue is empty");
-        }
     }
 
 
@@ -96,6 +93,8 @@ public class App {
             System.out.println(iterator.next());
         }
     }
+
+
     public static void showMenu() {
         System.out.println("""
           
