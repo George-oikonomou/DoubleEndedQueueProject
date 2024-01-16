@@ -7,7 +7,7 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
     private Object[] array;
     private int f;
     private int r;
-    private int modCount;
+    private volatile int modCount;
 
     public DoubleEndedQueue () {
         this.array =  new Object[4];
@@ -24,9 +24,13 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
     public void pushFirst(E elem) {
         f = (f - 1 + array.length) % array.length;
         array[f] = elem;
-        modCount++;
+        incrementModCount();
         if (f == r)
             setDoubleCapacity();
+    }
+
+    private synchronized void incrementModCount() {
+        modCount++;
     }
 
 
@@ -34,7 +38,7 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
     public void pushLast(E elem) {
         array[r] = elem;
         r = (r + 1) % array.length;
-        modCount++;
+        incrementModCount();
         if (f == r)
             setDoubleCapacity();
     }
@@ -43,7 +47,7 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
     public E popFirst() {
         E elem = first();
         f = (f + 1) % array.length;
-        modCount++;
+        incrementModCount();
         if (size()  <= array.length * 0.25 && array.length > 4)
             setHalfCapacity();
         return elem;
@@ -53,7 +57,7 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
     public E popLast() {
         E elem = last();
         r = (r - 1 + array.length) % array.length;
-        modCount++;
+        incrementModCount();
         if (size()  <= array.length * 0.25 && array.length > 4)
             setHalfCapacity();
         return elem;
@@ -93,18 +97,16 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
         this.array = new Object[4];
         this.f = 0;
         this.r = 0;
-        modCount++;
+        incrementModCount();
     }
 
     public void setDoubleCapacity () {
         Object[] newArray = new Object[array.length * 2];
-        System.out.println("The queue is full. Making an array with double capacity.");
         loop(newArray, array.length);
         setArray(newArray);
     }
     public void setHalfCapacity () {
         Object[] newArray = new Object[array.length / 2];
-        System.out.println("The queue is less than 1/4 full. Making an array with half capacity.");
         loop(newArray, newArray.length/2);
         setArray(newArray);
     }
