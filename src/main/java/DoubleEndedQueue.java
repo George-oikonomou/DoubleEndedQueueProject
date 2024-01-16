@@ -102,13 +102,11 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
     public void setDoubleCapacity () {
         Object[] newArray = new Object[array.length * 2];
-        System.out.println("The queue is full. Making an array with double capacity.");
         loop(newArray, array.length);
         setArray(newArray);
     }
     public void setHalfCapacity () {
         Object[] newArray = new Object[array.length / 2];
-        System.out.println("The queue is less than 1/4 full. Making an array with half capacity.");
         loop(newArray, newArray.length/2);
         setArray(newArray);
     }
