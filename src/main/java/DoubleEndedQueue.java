@@ -172,8 +172,6 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
             @Override
             public E next() {
                 checkForConcurrentModification();
-                if (isEmpty())
-                    throw new NoSuchElementException();
 
                 E element = (E) array[currentIndex];
                 currentIndex = (currentIndex - 1 + array.length) % array.length;
