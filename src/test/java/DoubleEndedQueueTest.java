@@ -223,7 +223,7 @@ public class DoubleEndedQueueTest {
         assertEquals(q.size(), 0);
     }
 
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void descendingIteratorHasNextReturnsFalseWhenQueueIsEmpty() {
             DeQueue<Integer> q = new DoubleEndedQueue<>();
             Iterator<Integer> iterator = q.descendingIterator();
