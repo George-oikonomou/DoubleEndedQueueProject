@@ -1,4 +1,3 @@
-import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -78,26 +77,25 @@ public class App {
 
     private static void iterateQueue(DeQueue<Integer> myQueue) {
         Iterator<Integer> iterator = myQueue.iterator();
-        try {
-            while (iterator.hasNext()) {
-                System.out.println(iterator.next());
-            }
-        } catch (NoSuchElementException e){
+
+        if (!iterator.hasNext()) {
             System.out.println("The queue is empty");
-        } catch (ConcurrentModificationException e){
-            System.out.println("The queue has been modified");
+        }
+
+        while (iterator.hasNext()) {
+            System.out.println(iterator.next());
         }
     }
 
     private static void iterateDescendingQueue(DeQueue<Integer> myQueue) {
         Iterator<Integer> iterator = myQueue.descendingIterator();
 
-        try {
-            while (iterator.hasNext()) {
-                System.out.println(iterator.next());
-            }
-        } catch (NoSuchElementException e){
+        if (!iterator.hasNext()) {
             System.out.println("The queue is empty");
+        }
+
+        while (iterator.hasNext()) {
+            System.out.println(iterator.next());
         }
     }
 

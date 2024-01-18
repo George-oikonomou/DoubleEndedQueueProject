@@ -130,15 +130,17 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
             @Override
             public boolean hasNext() {
-                    if (isEmpty())
-                        throw new NoSuchElementException();
+                if (isEmpty())
+                        throw new NoSuchElementException("Queue is empty");
 
-                    checkForConcurrentModification();
-                    return currentIndex != r;
+                checkForConcurrentModification();
+                return currentIndex != r;
             }
 
             @Override
             public E next() {
+                if (isEmpty())
+                    throw new NoSuchElementException("Queue is empty");
                  checkForConcurrentModification();
 
                  E element = (E) array[currentIndex];
@@ -163,7 +165,7 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
             @Override
             public boolean hasNext() {
                 if (isEmpty())
-                    throw new NoSuchElementException();
+                    throw new NoSuchElementException("Queue is empty");
 
                 checkForConcurrentModification();
                 return currentIndex != (f - 1 + array.length) % array.length;
@@ -171,6 +173,8 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
             @Override
             public E next() {
+                if (isEmpty())
+                    throw new NoSuchElementException("Queue is empty");
                 checkForConcurrentModification();
 
                 E element = (E) array[currentIndex];
