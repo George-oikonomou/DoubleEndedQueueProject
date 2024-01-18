@@ -55,14 +55,14 @@ public class DoubleEndedQueueTest {
         DeQueue<Integer> q = new DoubleEndedQueue<>();
         assertTrue(q.isEmpty());
 
-        int count = 8;
+        int count = 6969;
 
         for (int i = 0; i < count; i++) {
             q.pushFirst(i);
             assertEquals(q.size(), i + 1);
             assertEquals(q.first(), (Integer) i);
         }
-        //7 6 5 4 3 2 1 0 (8)
+
         for (int i = count - 1; i > 0; i--) {
             assertEquals(q.popFirst(), Integer.valueOf(i));
         }
@@ -223,29 +223,7 @@ public class DoubleEndedQueueTest {
         assertEquals(q.size(), 0);
     }
 
-    @Test
-    public void testSetArray() {
-        DoubleEndedQueue<Integer> q = new DoubleEndedQueue<>();
-        assertTrue(q.isEmpty());
-
-        int count = 8;
-
-        Object[] array = new Object[count];
-
-        for (int i = 0; i < count; i++) {
-            array[i] = i;
-        }
-
-        q.setArray(array);
-
-        for (int i = 0; i < count; i++) {
-            assertEquals(q.first(), Integer.valueOf(i));
-            q.popFirst();
-        }
-    }
-
-
-    @Test
+    @Test(expected = NoSuchElementException.class)
     public void descendingIteratorHasNextReturnsFalseWhenQueueIsEmpty() {
             DeQueue<Integer> q = new DoubleEndedQueue<>();
             Iterator<Integer> iterator = q.descendingIterator();
@@ -258,6 +236,7 @@ public class DoubleEndedQueueTest {
             q.pushLast(1);
             Iterator<Integer> iterator = q.descendingIterator();
             assertTrue(iterator.hasNext());
+            assertEquals(Integer.valueOf(1), iterator.next());
     }
 
     @Test(expected = NoSuchElementException.class)

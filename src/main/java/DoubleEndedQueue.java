@@ -66,15 +66,17 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
     @Override
     public E first() {
-        if (isEmpty() && array[f] == null)
-            return null;
+        if (isEmpty())
+            throw new NoSuchElementException("Queue is empty");
+
         return (E) array[f];
     }
 
     @Override
     public E last() {
-        if (isEmpty() && array[r] == null)
-            return null;
+        if (isEmpty())
+            throw new NoSuchElementException("Queue is empty");
+
         return (E) array[(r - 1 + array.length) % array.length];
     }
 
@@ -123,25 +125,29 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
     @Override
     public Iterator<E> iterator() {
         return new Iterator<>() {
-             private int currentIndex = f;
-             private final int expectedModCount = modCount;
+            private int currentIndex = f;
+            private final int expectedModCount = modCount;
 
-             @Override
-             public boolean hasNext() {
-                    checkForConcurrentModification();
-                    return currentIndex != r;
-             }
+            @Override
+            public boolean hasNext() {
+                if (isEmpty())
+                        throw new NoSuchElementException("Queue is empty");
 
-             @Override
-             public E next() {
+                checkForConcurrentModification();
+                return currentIndex != r;
+            }
+
+            @Override
+            public E next() {
+                if (isEmpty())
+                    throw new NoSuchElementException("Queue is empty");
                  checkForConcurrentModification();
-                 if (!hasNext())
-                     throw new NoSuchElementException();
 
                  E element = (E) array[currentIndex];
                  currentIndex = (currentIndex + 1) % array.length;
                  return element;
-             }
+            }
+
             private void checkForConcurrentModification() {
                 if (expectedModCount != modCount)
                     throw new ConcurrentModificationException("Queue has been modified");
@@ -158,15 +164,18 @@ public class DoubleEndedQueue<E> implements DeQueue<E> {
 
             @Override
             public boolean hasNext() {
+                if (isEmpty())
+                    throw new NoSuchElementException("Queue is empty");
+
                 checkForConcurrentModification();
                 return currentIndex != (f - 1 + array.length) % array.length;
             }
 
             @Override
             public E next() {
+                if (isEmpty())
+                    throw new NoSuchElementException("Queue is empty");
                 checkForConcurrentModification();
-                if (!hasNext())
-                    throw new NoSuchElementException();
 
                 E element = (E) array[currentIndex];
                 currentIndex = (currentIndex - 1 + array.length) % array.length;

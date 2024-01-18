@@ -1,4 +1,5 @@
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class App {
@@ -42,31 +43,35 @@ public class App {
     }
 
     private static void popFromFront(DeQueue<Integer> myQueue) {
-        if (!myQueue.isEmpty())
+        try {
             System.out.println("The element popped from the front of the queue is: " + myQueue.popFirst());
-        else
+        } catch (NoSuchElementException e){
             System.out.println("The queue is empty");
+        }
     }
 
     private static void popFromRear(DeQueue<Integer> myQueue) {
-        if (!myQueue.isEmpty())
+        try {
             System.out.println("The element popped from the rear of the queue is: " + myQueue.popLast());
-        else
+        }catch (NoSuchElementException e){
             System.out.println("The queue is empty");
+        }
     }
 
     private static void displayFirstElement(DeQueue<Integer> myQueue) {
-        if (!myQueue.isEmpty())
-            System.out.println("The first element of the queue is: " + myQueue.first());
-        else
+        try {
+             System.out.println("The first element of the queue is: " + myQueue.first());
+        } catch (NoSuchElementException e){
             System.out.println("The queue is empty");
+        }
     }
 
     private static void displayLastElement(DeQueue<Integer> myQueue) {
-        if (!myQueue.isEmpty())
-            System.out.println("The last element of the queue is: " + myQueue.last());
-        else
-            System.out.println("The queue is empty");
+        try {
+             System.out.println("The last element of the queue is: " + myQueue.last());
+        } catch (NoSuchElementException e){
+             System.out.println("The queue is empty");
+        }
     }
 
 
