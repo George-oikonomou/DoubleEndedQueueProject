@@ -78,9 +78,11 @@ public class App {
     private static void iterateQueue(DeQueue<Integer> myQueue) {
         Iterator<Integer> iterator = myQueue.iterator();
 
-        if (!iterator.hasNext()) {
+        if (!iterator.hasNext())
             System.out.println("The queue is empty");
-        }
+        else
+            System.out.println("The elements of the queue are: ");
+
 
         while (iterator.hasNext()) {
             System.out.println(iterator.next());
@@ -90,9 +92,12 @@ public class App {
     private static void iterateDescendingQueue(DeQueue<Integer> myQueue) {
         Iterator<Integer> iterator = myQueue.descendingIterator();
 
-        if (!iterator.hasNext()) {
+        if (!iterator.hasNext())
             System.out.println("The queue is empty");
-        }
+        else
+            System.out.println("The elements of the queue in reverse order are: ");
+
+
 
         while (iterator.hasNext()) {
             System.out.println(iterator.next());
