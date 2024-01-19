@@ -265,4 +265,57 @@ public class DoubleEndedQueueTest {
             iterator.next();
     }
 
+    @Test
+    public void testMixedOperations() {
+        DeQueue<Integer> q = new DoubleEndedQueue<>();
+
+        assertTrue(q.isEmpty());
+        for (int i = 1; i < 160; i += 2) {
+            q.pushFirst(i);
+            q.pushLast(i+1);
+        }
+
+        for (int i = 160; i > 80; i -= 2) {
+            assertEquals(Integer.valueOf(i-1), q.popFirst());
+            assertEquals(Integer.valueOf(i), q.popLast());
+        }
+
+        for (int i = 80; i > 0; i -= 2) {
+            assertEquals(Integer.valueOf(i-1), q.first());
+            assertEquals(Integer.valueOf(i), q.last());
+            q.popFirst();
+            q.popLast();
+            if (i > 2) {
+                assertEquals(Integer.valueOf(i-3), q.first());
+                assertEquals(Integer.valueOf(i-2), q.last());
+            }
+        }
+
+        assertTrue(q.isEmpty());
+
+
+        for (int i = 0; i < 250; i += 4) {
+            q.pushLast(i);
+            q.pushFirst(i+4);
+
+        }
+        int half = q.first()/2;
+        for (int i = q.first(); i >= half; i -= 4) {
+            assertEquals(Integer.valueOf(i), q.popFirst());
+            assertEquals(Integer.valueOf(i-4), q.popLast());
+        }
+        half = q.first();
+        for (int i = half; i >0; i -= 4) {
+            assertEquals(Integer.valueOf(i), q.first());
+            assertEquals(Integer.valueOf(i-4), q.last());
+            q.popLast();
+            q.popFirst();
+            if (i > 4) {
+                assertEquals(Integer.valueOf(i-4), q.first());
+                assertEquals(Integer.valueOf(i-8), q.last());
+            }
+        }
+
+        assertTrue(q.isEmpty());
+    }
 }
